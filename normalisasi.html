@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Normalisasi ERD - Personal Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Personal Blog</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="index.html#about">About Me</a>
+        <a href="index.html#posts">Posts</a>
+        <a class="cta" href="index.html#contact">Contact</a>
+      </nav>
+      <button class="burger" aria-label="menu">☰</button>
+    </div>
+  </header>
+
+  <main class="container post-detail-page">
+    <article class="post-content-area">
+      <p><a href="index.html#posts" class="back-link">← Kembali ke Daftar Postingan</a></p>
+
+      <h1>Apa itu relation pada ERD, Mengapa many-to-many tidak baik digunakan pada ERD?</h1>
+      <p class="post-meta">By <strong>Vickasaaa</strong> • Sep 28, 2025</p>
+
+      <img src="WhatsApp Image 2025-10-17 at 13.34.30_0f680e87.jpg" alt="Ilustrasi Diagram ERD" class="post-main-image">
+
+      <p>Normalisasi pada Entity-Relationship Diagram (ERD) adalah sebuah proses sistematis untuk mengorganisir dan mengevaluasi struktur tabel dalam sebuah basis data relasional. Tujuannya adalah untuk meminimalkan redundansi data (pengulangan data) dan menghilangkan anomali data (masalah saat penyisipan, pembaruan, atau penghapusan data), sehingga basis data menjadi lebih efisien dan konsisten.
+        </p>
+        <p>
+    Bentuk Normal Utama
+Ada beberapa tingkat bentuk normal, tetapi yang paling sering digunakan dan dianggap paling penting dalam desain basis data adalah:
+
+Bentuk Normal Pertama (1NF): Memastikan bahwa setiap kolom dalam tabel hanya berisi nilai atomik (nilai tunggal) dan tidak ada grup perulangan.
+
+Bentuk Normal Kedua (2NF): Sudah dalam 1NF DAN semua atribut non-kunci harus bergantung sepenuhnya pada kunci utama (Primary Key). Ini berlaku untuk tabel dengan kunci komposit (kunci yang terdiri dari dua atau lebih kolom).
+
+Bentuk Normal Ketiga (3NF): Sudah dalam 2NF DAN tidak ada atribut non-kunci yang memiliki ketergantungan transitif pada kunci utama. Artinya, atribut non-kunci tidak boleh bergantung pada atribut non-kunci lain.
+        </p>
+        <p>
+    Normalisasi pada Entity-Relationship Diagram (ERD) adalah sebuah proses sistematis untuk mengorganisir dan mengevaluasi struktur tabel dalam sebuah basis data relasional. Tujuannya adalah untuk meminimalkan redundansi data (pengulangan data) dan menghilangkan anomali data (masalah saat penyisipan, pembaruan, atau penghapusan data), sehingga basis data menjadi lebih efisien dan konsisten.
+
+Secara umum, normalisasi dilakukan dengan mengikuti serangkaian aturan yang disebut Bentuk Normal (Normal Forms), di mana setiap bentuk normal memiliki persyaratan yang lebih ketat daripada yang sebelumnya.
+
+Bentuk Normal Utama
+Ada beberapa tingkat bentuk normal, tetapi yang paling sering digunakan dan dianggap paling penting dalam desain basis data adalah:
+
+Bentuk Normal Pertama (1NF): Memastikan bahwa setiap kolom dalam tabel hanya berisi nilai atomik (nilai tunggal) dan tidak ada grup perulangan.
+
+Bentuk Normal Kedua (2NF): Sudah dalam 1NF DAN semua atribut non-kunci harus bergantung sepenuhnya pada kunci utama (Primary Key). Ini berlaku untuk tabel dengan kunci komposit (kunci yang terdiri dari dua atau lebih kolom).
+
+Bentuk Normal Ketiga (3NF): Sudah dalam 2NF DAN tidak ada atribut non-kunci yang memiliki ketergantungan transitif pada kunci utama. Artinya, atribut non-kunci tidak boleh bergantung pada atribut non-kunci lain.
+
+Peran Normalisasi dalam Desain ERD
+Saat merancang basis data menggunakan ERD, normalisasi biasanya dilakukan setelah Anda membuat desain awal:
+
+ERD Konseptual: Anda membuat diagram awal yang menunjukkan entitas, atribut, dan hubungan.
+
+Pemetaan ke Model Relasional: Diagram ini diubah menjadi skema tabel.
+
+Normalisasi: Skema tabel ini kemudian dianalisis dan disesuaikan menggunakan aturan normalisasi (1NF, 2NF, 3NF, dst.) untuk mengoptimalkan desain relasional. Proses ini sering kali melibatkan pemecahan tabel yang besar atau kompleks menjadi beberapa tabel yang lebih kecil dan terhubung melalui kunci asing (Foreign Key) untuk menghilangkan redundansi.
+</p>
+
+
+    </article>
+  </main>
+    
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-profile">
+        <img src="download.jpeg" alt="Foto Profil" class="footer-avatar">
+        <div class="footer-info">
+          <h3>Muhammad Vicky</h3>
+          <p>Personal Blog</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://www.instagram.com/vickasaaa?igsh=MTJlbDRmZXZuZ3l0YQ==" target="_blank" aria-label="Instagram">
+          <i class="fab fa-instagram"></i> Instagram
+        </a>
+        <a href="https://open.spotify.com/playlist/6nyicwSQuoCOwaNU0fAbOz?si=wsW8FZnkQKyOk1PVGEtOKQ" target="_blank" aria-label="Spotify">
+          <i class="fab fa-spotify"></i> Spotify
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Muhammad Vicky. All Rights Reserved.</p>
+        <nav class="footer-nav">
+          <a href="index.html">Home</a> | 
+          <a href="index.html#about">Profile</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.querySelector('.burger').addEventListener('click', function() {
+      document.querySelector('.nav').classList.toggle('active');
+    });
+  </script>
+</body>
+</html>

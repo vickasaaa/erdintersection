@@ -1,0 +1,610 @@
+/* 1. Global Variables & Reset */
+:root {
+  --bg: #0f1724; /* Background utama */
+  --card: #182233; /* Warna kartu dan konten */
+  --muted: #9aa4b2; /* Warna teks sekunder */
+  --accent: #4f46e5; /* Warna aksen utama (biru/ungu) */
+  --accent-hover: #6366f1;
+  --radius: 12px;
+  --glass: rgba(255, 255, 255, 0.05); /* Garis pemisah transparan */
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background-color: var(--bg);
+  color: #e6eef8;
+  line-height: 1.6;
+}
+
+h1, h2, h3 { color: #f5f8ff; line-height: 1.2; }
+a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent-hover); }
+p, ul { margin: 0 0 1em 0; }
+
+.container {
+  width: 95%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-padding {
+  padding: 60px 0;
+}
+
+/* 2. Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 36, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--glass);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.nav a {
+  margin-left: 20px;
+  font-weight: 500;
+  padding: 5px 0;
+  color: #e6eef8;
+}
+
+.nav .cta {
+  background-color: var(--accent);
+  color: white;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  transition: background-color 0.2s;
+}
+.nav .cta:hover {
+  background-color: var(--accent-hover);
+  color: white;
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* 3. Hero Section */
+.hero {
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-content {
+  z-index: 2;
+  position: relative;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+}
+
+.hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+}
+
+/* 4. About Me Section */
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+  background-color: var(--card);
+  border-radius: var(--radius);
+}
+
+.profile-photo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--accent);
+  flex-shrink: 0;
+}
+
+/* 5. Post Card Layout */
+.section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background-color: var(--accent);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.grid.two-posts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 750px minmax(0, 1fr); /* 3 column layout */
+  gap: 30px;
+}
+
+.centered-posts {
+  grid-column: 2 / 3; /* Tengah */
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.sidebar {
+  grid-column: 1 / 2; /* Samping kiri */
+  padding: 20px;
+  background-color: var(--card);
+  border-radius: var(--radius);
+  color: var(--muted);
+  align-self: start;
+  position: sticky;
+  top: 90px;
+  display: block; /* Default visible on large screens */
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.sidebar li {
+  padding: 5px 0;
+}
+
+.post-link {
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-decoration: none;
+  background-color: var(--card);
+  border: 1px solid var(--glass);
+}
+.post-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.post-card {
+  display: flex;
+}
+
+.post-card img {
+  width: 150px;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-body {
+  padding: 20px;
+}
+
+.post-body h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.excerpt {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.post-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.post-meta strong {
+  color: white;
+}
+
+/* 6. Post Detail Page (installasi.html, erd-details.html) */
+.post-detail-page {
+  padding: 80px 0;
+}
+
+.post-content-area {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: var(--card);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.back-link:hover {
+  color: var(--accent);
+}
+
+.post-main-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 30px;
+}
+
+.step {
+  margin-bottom: 25px;
+  padding-left: 15px;
+  border-left: 3px solid var(--accent);
+}
+
+.step h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.callout {
+  padding: 15px;
+  background-color: var(--glass);
+  border-left: 5px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin: 25px 0;
+  font-style: italic;
+  color: white;
+}
+
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+  height: 0;
+  margin: 20px 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+
+/* 7. Footer */
+.footer {
+  background-color: #10192b;
+  padding: 40px 0 20px;
+  border-top: 1px solid var(--glass);
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.footer-profile {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.footer-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+}
+
+.footer-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.footer-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.social-links {
+  margin-bottom: 20px;
+}
+
+.social-links a {
+  margin: 0 10px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+.social-links a:hover {
+  color: var(--accent);
+}
+
+.social-links i {
+  margin-right: 5px;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--glass);
+  padding-top: 15px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.footer-nav a {
+  margin: 0 5px;
+  color: var(--muted);
+}
+.footer-nav a:hover {
+  color: var(--accent);
+}
+
+/* 8. Responsive Design */
+@media (max-width: 980px) {
+  /* Untuk tablet dan desktop kecil */
+  .grid.two-posts {
+    grid-template-columns: 1fr; /* Kolom tunggal */
+  }
+  .centered-posts {
+    grid-column: 1 / -1; /* Ambil seluruh lebar */
+  }
+  .sidebar {
+    position: static;
+    grid-column: 1 / -1;
+    max-width: 750px;
+    margin: 0 auto 30px;
+    display: block; 
+  }
+  
+}
+
+@media (max-width: 680px) {
+  /* Untuk ponsel */
+  .header-inner {
+    padding: 15px 20px;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #1a2538;
+    border-top: 1px solid var(--glass);
+    padding: 10px 0;
+    text-align: center;
+  }
+  .nav.active {
+    display: flex;
+  }
+  .nav a {
+    margin: 10px 0;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .nav a:last-child {
+    border-bottom: none;
+  }
+
+  .burger {
+    display: block;
+  }
+
+  .hero {
+    padding: 60px 0 40px;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .post-card {
+    flex-direction: column;
+  }
+  .post-card img {
+    width: 100%;
+    height: 180px;
+  }
+  
+  .post-content-area {
+    padding: 20px;
+  }
+  
+  .footer-profile {
+    flex-direction: column;
+  }
+  .footer-info {
+    text-align: center;
+  }
+  .footer-avatar {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* ============================= */
+/* CSS-Only Modal Styling */
+/* ============================= */
+
+/* The Modal Overlay (Container) */
+.modal {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    z-index: 1000;
+    /* By default, hide the modal */
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none; /* Allows clicks to pass through when hidden */
+    transition: opacity 0.3s ease;
+}
+
+/* Modal functionality using :target selector */
+/* When the URL hash matches the modal ID, show the modal */
+.modal:target {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Modal Content Box */
+.modal-content {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 90%;
+    max-width: 450px;
+    padding: 30px;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centering the modal */
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Optional: Add animation effect when modal opens */
+.modal:target .modal-content {
+    animation: modal-slide-down 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes modal-slide-down {
+    0% { transform: translate(-50%, -100%); }
+    100% { transform: translate(-50%, -50%); }
+}
+
+/* Modal Header/Title */
+.modal-header {
+    color: #007bff; /* Primary brand color */
+    margin-bottom: 15px;
+    
+}
+
+.modal-header i {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.modal-content h3 {
+    margin: 5px 0 10px;
+    color:white;
+    font-weight: 700;
+}
+
+.modal-content p {
+    color: white;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* The Close Button */
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: #aaa;
+    font-size: 32px;
+    font-weight: bold;
+    text-decoration: none;
+    line-height: 1;
+    padding: 5px;
+    border-radius: 50%;
+    transition: color 0.2s;
+}
+
+.close:hover,
+.close:focus {
+    color:cornflowerblue; 
+}
+
+
+.modal-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 25px;
+    background-color: #007bff; /* Primary brand color */
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.modal-link i {
+    margin-right: 8px;
+}
+
+.modal-link:hover {
+    background-color: #0056b3;
+    transform: translateY(-1px);
+}
+
+/* Extra: Overlay for background click to close */
+/* This is crucial for closing the modal by clicking outside the content box */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1; /* Ensure it's behind the modal-content */
+}
